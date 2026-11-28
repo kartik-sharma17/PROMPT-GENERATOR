@@ -110,9 +110,6 @@ async def checkUsage(userId: str):
         if not usage:
             return {"status": True, "message": "Usage 0"}
 
-        print("this is a useage model")
-        print(usage)
-
         planId = usage.get("planId")
         if not planId:
             raise HTTPException(
@@ -294,7 +291,6 @@ async def subscribe(current_user, planId: str):
 
             else:
                 # normal case
-                print("this is running")
                 order = await setupOrder(userId, planId)
                 return response(code=200, status=True, data=order)
 
